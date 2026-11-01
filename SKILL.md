@@ -76,16 +76,7 @@ async function readText(path: string): Promise<string | Error> {
 - 编译选项以根 `deno.json` 为准。当前 `strict: true`、`strictNullChecks: false`，不能据此假定编译器已检查空值；查找、索引、DOM
   查询等结果必须按实际可能性检查。修改编译选项另行评估范围。
 
-## 3. 命名与函数设计
-
-- 类型、接口和类使用 `PascalCase`；函数、变量和属性使用 `camelCase`；布尔值使用明确的 `is`、`has`、`can`
-  等语义。常量沿用模块约定，真正的固定常量可用 `UPPER_SNAKE_CASE`。
-- 文件命名沿用所在目录惯例，不顺带重命名现有文件。名称表达领域含义，避免含糊缩写及 `data2`、`tempResult` 等无语义名称。
-- 默认使用 `const`，仅需重新赋值时使用 `let`，不使用 `var`。只读输入用 `readonly` 表达约束，但不将其当作运行时深度冻结。
-- 函数围绕单一职责组织，优先提前返回。计算与 I/O、副作用尽量分离；修改传入状态的函数须在命名或接口说明中明确副作用。
-- 注释说明业务限制、单位、原因和不明显的边界，不重复翻译代码。复杂参数优先使用具名对象，避免多个含义不清的布尔参数。
-
-## 4. 模块与依赖
+## 3. 模块与依赖
 
 - `production/backend/` 放后端能力，`production/frontend/` 放浏览器交互与展示，`production/shared/` 放两端可用的规则和类型。
 - shared 不依赖 frontend/backend，不访问 DOM、后端文件系统或环境变量。前后端通过共享契约协作，不相互导入实现。
@@ -94,7 +85,7 @@ async function readText(path: string): Promise<string | Error> {
 - 不手改生成文件；浏览器产物与设计产物遵循已有构建流程。业务改动不顺带调整构建链或引入新的依赖。
 - 并发操作须明确顺序、失败处理和状态归属。`Promise.all` 返回的每项 `T | Error` 都要检查，不能把 Promise 已兑现等同于业务成功。
 
-## 5. 修改与验证
+## 4. 修改与验证
 
 - 格式化规则和命令统一遵循上级 [编程规范](../SKILL.md)，不维护第二套格式参数。Markdown 不运行格式化。
 - 修改 TypeScript 后执行覆盖改动的最小必要类型检查；完整维护源码检查入口为仓库根目录的
