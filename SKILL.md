@@ -3,6 +3,9 @@
 适用于项目维护的 TypeScript
 源码。新代码与本次修改涉及的逻辑遵循本规范；既有代码不代表已经符合规范，不为补充规范而顺带进行全仓库重构。
 
+## File and Module Organization
+Put exported functions, variables, names should be at the top and private names at the bottom.
+
 ## 1. 错误是函数返回类型的一部分
 
 - 禁止使用 `throw`，包括业务校验、内部异常、断言失败及重新抛出。禁止通过 `Promise.reject` 或主动调用 Promise 的 `reject`
