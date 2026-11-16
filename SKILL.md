@@ -4,6 +4,7 @@
 源码。新代码与本次修改涉及的逻辑遵循本规范；既有代码不代表已经符合规范，不为补充规范而顺带进行全仓库重构。
 
 ## File and Module Organization
+
 Put exported functions, variables, names should be at the top and private names at the bottom.
 
 ## 1. 错误是函数返回类型的一部分
@@ -99,5 +100,6 @@ async function readText(path: string): Promise<string | Error> {
 
 ## 5. 不要过度定义 interface
 
-- 只有一份实现的对象，不单独定义 interface。工厂函数返回的对象由实现推导类型，需要引用时使用 `ReturnType<typeof createX>`，签名只在实现处维护一份。
+- 只有一份实现的对象，不单独定义 interface。工厂函数返回的对象由实现推导类型，需要引用时使用
+  `ReturnType<typeof createX>`，签名只在实现处维护一份。
 - 出现第二份实现，或需要在模块边界约束外部数据形状时，再提取 interface。
