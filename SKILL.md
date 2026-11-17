@@ -50,12 +50,9 @@ async function readText(path: string): Promise<string | Error> {
 
 ## 3. 模块与依赖
 
-- `production/backend/` 放后端能力，`production/frontend/` 放浏览器交互与展示，`production/shared/` 放两端可用的规则和类型。
-- shared 不依赖 frontend/backend，不访问 DOM、后端文件系统或环境变量。前后端通过共享契约协作，不相互导入实现。
-- 仅作为类型使用的依赖采用
-  `import type`；本地导入使用明确的源文件扩展名。优先直接导入定义模块，避免循环依赖与不必要的全量转导出。
-- 不手改生成文件；浏览器产物与设计产物遵循已有构建流程。业务改动不顺带调整构建链或引入新的依赖。
-- 并发操作须明确顺序、失败处理和状态归属。`Promise.all` 返回的每项 `T | Error` 都要检查，不能把 Promise 已兑现等同于业务成功。
+- 仅作为类型使用的依赖采用`import type`；
+- 并发操作须明确顺序、失败处理和状态归属。
+- `Promise.all` 返回的每项 `T | Error` 都要检查
 
 ## 4. 修改与验证
 
@@ -64,7 +61,7 @@ async function readText(path: string): Promise<string | Error> {
   `deno task --config production/deno.json check`。该任务会先构建设计产物，执行后检查 diff。
 - 审查失败路径：函数是否声明 `Error`
   返回，调用方是否先检查，外部拒绝是否被捕获，是否存在主动抛出或静默忽略，以及副作用失败后状态是否仍一致。
-- 不新增自动化测试、模糊测试、自动试玩或循环测试脚本。交互行为由用户手动验证，报告中区分静态检查与实际运行验证。
+- 不新增自动化测试、模糊测试、自动试玩或循环测试脚本
 
 ## 5. 不要过度定义 interface
 
