@@ -19,18 +19,6 @@ Put exported functions, variables, names should be at the top and private names 
 - 标准库、第三方库及平台 API 仍可能抛异常或拒绝 Promise。At the closest call site, use `try/catch` to convert to `Error`
   返回，捕获值按 `unknown` 处理。
 
-### 平台 API 适配：
-
-```ts
-async function readText(path: string): Promise<string | Error> {
-    try {
-        return await Deno.readTextFile(path);
-    } catch (cause: unknown) {
-        return new Error("读取文件失败", { cause });
-    }
-}
-```
-
 ## 2. 类型与输入边界
 
 - 默认采用最小可见性和只读／不可变数据，仅在实际调用或状态更新需要时，放宽对应成员的可见性或可变性。
@@ -64,3 +52,4 @@ async function readText(path: string): Promise<string | Error> {
 - prefer to loops over map/reduce
 - prefer to explicit `if/else` over conditional (ternary) operator `a ? b : c`
 - 只要代码逻辑清晰，尽量不写注释
+- don't annotate return types when it's unnecessary
