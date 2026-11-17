@@ -23,12 +23,11 @@ Put exported functions, variables, names should be at the top and private names 
 
 ```ts
 async function readText(path: string): Promise<string | Error> {
-   try {
-      return await Deno.readTextFile(path);
-   }
-   catch (cause: unknown) {
-      return new Error("读取文件失败", { cause });
-   }
+    try {
+        return await Deno.readTextFile(path);
+    } catch (cause: unknown) {
+        return new Error("读取文件失败", { cause });
+    }
 }
 ```
 
@@ -62,4 +61,6 @@ async function readText(path: string): Promise<string | Error> {
 
 ## 其他
 
+- prefer to loops over map/reduce
+- prefer to explicit `if/else` over conditional (ternary) operator `a ? b : c`
 - 只要代码逻辑清晰，尽量不写注释
