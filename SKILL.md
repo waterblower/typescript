@@ -23,7 +23,7 @@ Put exported functions, variables, names should be at the top and private names 
 
 - 默认采用最小可见性和只读／不可变数据，仅在实际调用或状态更新需要时，放宽对应成员的可见性或可变性。
 - 模块成员默认不导出
-- 类成员默认 `private`
+- default to `private`
 - 仅对外部调用方必需的接口使用 `public`
 - 仅对子类必需的成员使用`protected`
 - 导出函数、跨模块接口与可能失败的函数显式声明参数及返回类型；局部变量优先使用推导，避免重复标注显而易见的类型。
@@ -31,11 +31,10 @@ Put exported functions, variables, names should be at the top and private names 
 - `type` 用于联合、别名和组合
 - `interface` 用于对象契约
 
-## 3. 模块与依赖
+## 3. Module and File organization
 
-- 仅作为类型使用的依赖采用`import type`；
-- 并发操作须明确顺序、失败处理和状态归属。
-- `Promise.all` 返回的每项 `T | Error` 都要检查
+- put types at the top
+- put functions at the bottom
 
 ## 4. 测试
 
