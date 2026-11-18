@@ -54,3 +54,4 @@ Put exported functions, variables, names should be at the top and private names 
 - Avoid closure when a closure is not necessary.
 - 不要为了解决循环引用而使用依赖注入，ES 模块之间只互相引用函数时，循环引用本身就能正常工作。
 - use stake_case for function names
+- avoid function overload
