@@ -1,7 +1,6 @@
 # TypeScript 代码规范
 
-适用于项目维护的 TypeScript
-源码。新代码与本次修改涉及的逻辑遵循本规范；既有代码不代表已经符合规范，不为补充规范而顺带进行全仓库重构。
+既有代码不代表已经符合规范。当已有代码与本规范冲突时，新代码需要遵守本规范，而不是模仿已有的代码。如果冲突很大，告知用户。
 
 ## File and Module Organization
 
@@ -52,3 +51,5 @@ Put exported functions, variables, names should be at the top and private names 
 - prefer to explicit `if/else` over conditional (ternary) operator `a ? b : c`
 - 只要代码逻辑清晰，尽量不写注释
 - don't annotate return types when it's unnecessary
+- Avoid closure when a closure is not necessary.
+- 不要为了解决循环引用而使用依赖注入，ES 模块之间只互相引用函数时，循环引用本身就能正常工作。
