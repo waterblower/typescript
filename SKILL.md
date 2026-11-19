@@ -8,7 +8,7 @@ Put exported functions, variables, names should be at the top and private names 
 
 ## 1. 错误处理 Error Handling
 
-- never use `throw`
+- never `throw`
 - return `T | Error` for functions that might fail
 - 异步函数使用 `Promise<T | Error>`
 - 没有成功返回值时使用 `void | Error` 或 `Promise<void | Error>`
