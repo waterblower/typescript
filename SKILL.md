@@ -35,6 +35,10 @@ Put exported functions, variables, names should be at the top and private names 
 - put types at the top
 - put functions at the bottom
 
+## Source Code Locality
+
+- if a function is only used by a file, don't define a separate file for this function. Always put callee as close to caller as possible
+
 ## 4. 测试
 
 - 不新增自动化测试、模糊测试、自动试玩或循环测试脚本
@@ -49,7 +53,7 @@ Put exported functions, variables, names should be at the top and private names 
 
 - prefer to loops over map/reduce
 - prefer to explicit `if/else` over conditional (ternary) operator `a ? b : c`
-- 只要代码逻辑清晰，尽量不写注释
+- 不写注释
 - don't annotate return types when it's unnecessary
 - Avoid closure when a closure is not necessary.
 - 不要为了解决循环引用而使用依赖注入，ES 模块之间只互相引用函数时，循环引用本身就能正常工作。
