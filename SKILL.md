@@ -37,8 +37,8 @@ Put exported functions, variables, names should be at the top and private names 
 
 ## Source Code Locality
 
-- if a function is only used by a file, don't define a separate file for this function. Always put callee as close to caller as
-  possible
+- if a function is only used by a file, don't define a separate file for this function. Always put callee as close to
+  caller as possible
 
 ## 4. 测试
 
