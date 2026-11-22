@@ -12,8 +12,6 @@ Put exported functions, variables, names should be at the top and private names 
 - return `T | Error` for functions that might fail
 - 异步函数使用 `Promise<T | Error>`
 - 没有成功返回值时使用 `void | Error` 或 `Promise<void | Error>`
-- 成功值不能同时是 `Error`，避免与失败分支混淆。需要将错误对象作为正常数据时，用具名对象包装成功数据。
-
 - 禁止空 `catch`、`catch { return undefined; }` 等隐藏失败的处理。Never silently swallow an error
 - 标准库、第三方库及平台 API 仍可能抛异常或拒绝 Promise。At the closest call site, use `try/catch` to convert to `Error`
   返回，捕获值按 `unknown` 处理。
