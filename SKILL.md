@@ -1,3 +1,8 @@
+---
+name: typescript
+description: TypeScript 代码规范；编写、修改或审查 TypeScript 时必读
+---
+
 # TypeScript 代码规范
 既有代码不代表已经符合规范。
 当已有代码与本规范冲突时，新代码需要遵守本规范，而不是模仿已有的代码。
