@@ -46,7 +46,6 @@ Exported functions, variables, names should be at the top and private names at t
 - Only define a type when it's used in multiple places.
 
 ## 其他
-
 - prefer to loops over map/reduce
 - prefer to explicit `if/else` over conditional (ternary) operator `a ? b : c`
 - 不写注释
@@ -55,14 +54,5 @@ Exported functions, variables, names should be at the top and private names at t
 - 不要为了解决循环引用而使用依赖注入，ES 模块之间只互相引用函数时，循环引用本身就能正常工作。
 - use stake_case for function names
 - avoid function overload
-
-**Do** define 1 variable per line:
-```typescript
-const b = state.battle;
-const layout = handLayout(b.hero.hand.length);
-```
-
-**Do not** define multiple variables on the same line:
-```typescript
-const b = state.battle, layout = handLayout(b.hero.hand.length);
-```
+- do not define multiple variables on the same line
+- prefer to if/else over switch
