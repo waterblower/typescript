@@ -1,18 +1,15 @@
 # TypeScript 代码规范
-
-既有代码不代表已经符合规范。当已有代码与本规范冲突时，新代码需要遵守本规范，而不是模仿已有的代码。如果冲突很大，告知用户。
+既有代码不代表已经符合规范。
+当已有代码与本规范冲突时，新代码需要遵守本规范，而不是模仿已有的代码。
+如果冲突很大，告知用户。
 
 ## File and Module Organization
-
-Put exported functions, variables, names should be at the top and private names at the bottom.
+Exported functions, variables, names should be at the top and private names at the bottom.
 
 ## 1. 错误处理 Error Handling
-
-- never `throw`
-- return `T | Error` for functions that might fail
-- 异步函数使用 `Promise<T | Error>`
-- 没有成功返回值时使用 `void | Error` 或 `Promise<void | Error>`
-- 禁止空 `catch`、`catch { return undefined; }` 等隐藏失败的处理。Never silently swallow an error
+- never `throw`, do `return T | Error` instead
+- `return Promise<T | Error>` for async functions
+- avoid `catch`、`catch { return undefined; }`. Never silently swallow an error
 - 标准库、第三方库及平台 API 仍可能抛异常或拒绝 Promise。At the closest call site, use `try/catch` to convert to `Error`
   返回，捕获值按 `unknown` 处理。
 
@@ -38,15 +35,10 @@ Put exported functions, variables, names should be at the top and private names 
 - if a function is only used by a file, don't define a separate file for this function. Always put callee as close to
   caller as possible
 
-## 4. 测试
+## 5. don't over define interface/type
 
-- 不新增自动化测试、模糊测试、自动试玩或循环测试脚本
-
-## 5. 不要过度定义 interface
-
-- 只有一份实现的对象，不单独定义 interface。工厂函数返回的对象由实现推导类型，需要引用时使用
-  `ReturnType<typeof createX>`，签名只在实现处维护一份。
-- 出现第二份实现，或需要在模块边界约束外部数据形状时，再提取 interface。
+- don't define an interface or type for types that only appear once. Just use an inline type.
+- Only define a type when it's used in multiple places.
 
 ## 其他
 
