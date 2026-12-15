@@ -20,8 +20,6 @@ Exported functions, variables, names should be at the top and private names at t
 
 ## 2. 类型与输入边界
 
-- 默认采用最小可见性和只读／不可变数据，仅在实际调用或状态更新需要时，放宽对应成员的可见性或可变性。
-- 组件 props，以及函数参数、返回值、局部变量里的内联对象类型，字段不写 `readonly`；具名类型的字段、数组类型和模块顶层常量仍按上一条默认只读。
 - 模块成员默认不导出
 - default to `private`
 - 仅对外部调用方必需的接口使用 `public`
