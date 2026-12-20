@@ -55,3 +55,4 @@ Exported functions, variables, names should be at the top and private names at t
 - avoid function overload
 - do not define multiple variables on the same line
 - prefer to if/else over switch
+- avoid `unknown`
