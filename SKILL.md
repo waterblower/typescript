@@ -16,7 +16,7 @@ Exported functions, variables, names should be at the top and private names at t
 - `return Promise<T | Error>` for async functions
 - avoid `catch`、`catch { return undefined; }`. Never silently swallow an error
 - 标准库、第三方库及平台 API 仍可能抛异常或拒绝 Promise。At the closest call site, use `try/catch` to convert to `Error`
-  返回，捕获值按 `unknown` 处理。
+  返回.
 
 ## 2. 类型与输入边界
 
@@ -25,7 +25,6 @@ Exported functions, variables, names should be at the top and private names at t
 - 仅对外部调用方必需的接口使用 `public`
 - 仅对子类必需的成员使用`protected`
 - 导出函数、跨模块接口与可能失败的函数显式声明参数及返回类型；局部变量优先使用推导，避免重复标注显而易见的类型。
-- 外部 JSON、请求参数、存档和第三方输入先视为 `unknown`，完成运行时校验后才进入业务类型
 - `type` 用于联合、别名和组合
 - `interface` 用于对象契约
 
